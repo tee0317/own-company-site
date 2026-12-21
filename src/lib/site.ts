@@ -1,6 +1,6 @@
 export const SITE={
- name:'プロジェクトソクラテス',fullName:'プロジェクトソクラテス',url:'https://tsdsystem.tokyo',
- description:'プロジェクトソクラテスは、香りと味わいを大切にしたカフェインレス紅茶の選び方や淹れ方、お茶時間の楽しみを伝える場所です。母への感謝から始まった、一杯を探す取り組みと読みものをお届けします。',
+ name:'出張ティーソムリエ',fullName:'出張ティーソムリエ',url:'https://tsdsystem.tokyo',
+ description:'香りと味わいを大切にしたカフェインレス紅茶の選び方や淹れ方、お茶時間の楽しみを伝える場所です。母への感謝から始まった、一杯を探す取り組みと読みものをお届けします。',
  maker:'土志田 拓郎',tradeName:'TSDシステム',title:'ホームウェルネス・ティーマイスター',
  socials:[] as {name:string;url:string}[]
 };
