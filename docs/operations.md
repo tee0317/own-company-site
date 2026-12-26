@@ -1,5 +1,5 @@
 ---
-updated: 2026-10-15
+updated: 2026-12-26
 status: implementation
 owner: Codex
 ---
@@ -64,3 +64,10 @@ remoteは `https://github.com/tee0317/own-company-site.git`。
 ## 写真
 全写真は2026-10-14に利用条件を確認したUnsplashの無料素材へ差し替え。元の本人写真・Googleフォト素材・旧ストック写真は公開対象から削除した。
 作者・元ページ・利用条件は [photo-credits.md](photo-credits.md)。人物の顔を他人の素材写真に置き換えず、作り手は文章と茶葉のイメージで紹介する。
+
+## 2026-12-26 記事の新しい形と、毎日1本の公開（本人指示・従来の「自動投稿は停止」より優先）
+
+- 記事は `format: "story"`。本文はHTMLで、PJClaude の `cases/work/decaf-tea-blog/export.mjs` が原稿から書き出す。このリポジトリで本文を直接直さず、原稿を直して書き出し直す。見た目は `src/styles/reading.css`。
+- 題は `titleParts` で2行に分け、パンくずの短い名前は `crumb`。資料欄は置かず、出どころは文中リンクで示す。
+- まだ公開していない記事を指す文は `<!--need:slug-->…<!--/need-->` で囲む。公開されると自動で表示される。
+- 公開は従来どおり非公開キューから `npm run publish:queue -- --apply`。写真は `{slug}/` の下にリポジトリと同じ並びで置き、`{slug}.approval.json` の `assets` にSHA256を持たせる。

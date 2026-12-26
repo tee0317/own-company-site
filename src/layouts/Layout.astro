@@ -1,12 +1,13 @@
 ---
 import '../styles/global.css';
 import '../styles/interior.css';
+import '../styles/reading.css';
 import {getImage} from 'astro:assets';
 import type {ImageMetadata} from 'astro';
 import {SITE,themes} from '../lib/site';
 import {publishedPosts} from '../lib/posts';
-interface Props{title:string;description?:string;breadcrumbs?:{name:string;url?:string}[];noindex?:boolean;image?:string;article?:Record<string,unknown>;overlayHeader?:boolean;}
-const {title,description=SITE.description,breadcrumbs=[],noindex=false,image,article,overlayHeader=false}=Astro.props;
+interface Props{title:string;description?:string;breadcrumbs?:{name:string;url?:string}[];noindex?:boolean;image?:string;article?:Record<string,unknown>;overlayHeader?:boolean;reading?:boolean;}
+const {title,description=SITE.description,breadcrumbs=[],noindex=false,image,article,overlayHeader=false,reading=false}=Astro.props;
 const canonical=new URL(Astro.url.pathname,SITE.url).href;
 const assets=import.meta.glob<{default:ImageMetadata}>('../assets/tea/*.{jpg,jpeg,png,webp}',{eager:true});
 const source=assets[`../assets/tea/${image||'ガラスのポットから紅茶を注ぐ手元.jpg'}`]?.default||assets['../assets/tea/番号を付けた茶葉の小瓶.jpg'].default;
@@ -32,11 +33,12 @@ const safeAnalytics=/^[a-f0-9]{32}$|^[a-f0-9-]{36}$/.test(analytics)?analytics:'
 <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={ogImage}/>
 <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}/>
 {safeAnalytics&&<script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({token:safeAnalytics})}></script>}
-</head><body class:list={{'photo-opening':overlayHeader}}>
+</head><body class:list={{'photo-opening':overlayHeader,reading}}>
 <a class="skip-link" href="#main">本文へ進む</a>
 <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="出張ティーソムリエ トップ"><span>出張ティーソムリエ<small>紅茶の時間を、あなたの場所へ</small></span></a><nav aria-label="メインメニュー"><a href="/blog/" aria-current={Astro.url.pathname.startsWith('/blog/')?'page':undefined}>紅茶の読みもの</a><a href="/story/" aria-current={Astro.url.pathname==='/story/'?'page':undefined}>物語</a><a href="/about/" aria-current={Astro.url.pathname==='/about/'?'page':undefined}>作り手</a><a class="nav-contact" href="/contact/" aria-current={Astro.url.pathname==='/contact/'?'page':undefined}>ご相談</a></nav></div></header>
-{breadcrumbs.length>0&&<nav class="breadcrumbs wrap" aria-label="パンくず"><ol><li><a href="/">トップ</a></li>{breadcrumbs.map(b=><li>{b.url?<a href={b.url}>{b.name}</a>:<span aria-current="page">{b.name}</span>}</li>)}</ol></nav>}
+{!reading&&breadcrumbs.length>0&&<nav class="breadcrumbs wrap" aria-label="パンくず"><ol><li><a href="/">トップ</a></li>{breadcrumbs.map(b=><li>{b.url?<a href={b.url}>{b.name}</a>:<span aria-current="page">{b.name}</span>}</li>)}</ol></nav>}
 <main id="main"><slot/></main>
+{reading&&breadcrumbs.length>0&&<nav class="breadcrumbs narrow" aria-label="パンくず"><ol><li><a href="/">トップ</a></li>{breadcrumbs.map(b=><li>{b.url?<a href={b.url}>{b.name}</a>:<span aria-current="page">{b.name}</span>}</li>)}</ol></nav>}
 <footer class="site-footer">
  <div class="wrap">
   <nav class="footer-navigation" aria-label="フッターメニュー">
