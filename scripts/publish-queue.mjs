@@ -26,7 +26,9 @@ try{
  const ready=[];
  for(const file of readdirSync(queue).filter(f=>f.endsWith('.md'))){const slug=file.slice(0,-3),text=readFileSync(resolve(queue,file),'utf8'),receipt=resolve(queue,slug+'.approval.json');if(!existsSync(receipt))continue;const approved=JSON.parse(readFileSync(receipt,'utf8'));if(approved.sha256!==hash(text)||approved.approved!==true||!approved.reviewedAt)continue;
  const {data,body}=parseArticle(text);const issues=articleIssues(data,slug,body);if(issues.length)throw Error(slug+': '+issues.join('; '));if(!isPublished(data))continue;
- const target=resolve(repo,'src/content/blog',file);if(existsSync(target)){if(readFileSync(target,'utf8')!==text)throw Error('Existing article differs: '+slug);continue;}ready.push({slug,text,target,assets:assetsOf(slug,approved)});}
+ const target=resolve(repo,'src/content/blog',file);if(existsSync(target)){if(readFileSync(target,'utf8')!==text)throw Error('Existing article differs: '+slug);continue;}ready.push({slug,text,target,publishedAt:data.publishedAt,assets:assetsOf(slug,approved)});}
+ // --one：止まっていた日があっても、1回に1本だけ（公開日の古い順）
+ ready.sort((a,b)=>Date.parse(a.publishedAt)-Date.parse(b.publishedAt));if(process.argv.includes('--one'))ready.splice(1);
  console.log('Due approved articles:',ready.map(p=>p.slug).join(', ')||'none');
  if(applying&&ready.length){for(const p of ready){for(const a of p.assets){mkdirSync(dirname(a.target),{recursive:true});writeFileSync(a.target,a.data);}writeFileSync(p.target,p.text,{flag:'wx'});}try{execFileSync('npm',['run','verify'],{cwd:repo,stdio:'inherit'});execFileSync('npm',['run','release:check'],{cwd:repo,stdio:'inherit'});git('add','--',...ready.flatMap(p=>[p.target,...p.assets.map(a=>a.target)]));git('commit','-m','Publish approved tea articles');git('push','origin','main');}catch(error){throw Error('Publication stopped; inspect local changes before retrying. '+error.message);}}
 }finally{if(locked)unlinkSync(lock);}

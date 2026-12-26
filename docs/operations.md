@@ -71,3 +71,4 @@ remoteは `https://github.com/tee0317/own-company-site.git`。
 - 題は `titleParts` で2行に分け、パンくずの短い名前は `crumb`。資料欄は置かず、出どころは文中リンクで示す。
 - まだ公開していない記事を指す文は `<!--need:slug-->…<!--/need-->` で囲む。公開されると自動で表示される。
 - 公開は従来どおり非公開キューから `npm run publish:queue -- --apply`。写真は `{slug}/` の下にリポジトリと同じ並びで置き、`{slug}.approval.json` の `assets` にSHA256を持たせる。
+- 毎朝の定期実行（Claudeアプリ「紅茶ブログ 1日1本」）は `--apply --one` で1回に1本だけ出す。
