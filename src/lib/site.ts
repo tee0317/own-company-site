@@ -5,9 +5,9 @@ export const SITE={
  socials:[] as {name:string;url:string}[]
 };
 export const themes=[
- {id:'choose',number:'01',title:'選びたい',subtitle:'自分に合う一杯を見つける',description:'カフェインレス紅茶の表示や味わいを確かめながら、好きな一杯を探すための読みものです。'},
- {id:'brew',number:'02',title:'おいしく淹れたい',subtitle:'香りと味わいを、もう少し',description:'茶葉の量、湯温、時間。淹れ方による違いを確かめ、おいしく楽しむ工夫をまとめます。'},
- {id:'enjoy',number:'03',title:'お茶時間を楽しみたい',subtitle:'自分のために、ひと息つく',description:'グラスや器、冷たい一杯、家族との時間。紅茶のある日常を楽しむヒントを紹介します。'}
+ {id:'choose',titleLines:['選びたい'],subtitleLines:['自分に合う','一杯を見つける'],photo:'theme-choose.jpg',alt:'白い器に並んだ、飲みくらべ用の茶葉と紅茶',number:'01',title:'選びたい',subtitle:'自分に合う一杯を見つける',description:'カフェインレス紅茶の表示や味わいを確かめながら、好きな一杯を探すための読みものです。'},
+ {id:'brew',titleLines:['おいしく','淹れたい'],subtitleLines:['香りと味わいを、','もう少し'],photo:'theme-brew.jpg',alt:'ティーバッグを入れたカップへ、湯気の立つお湯を注ぐところ',number:'02',title:'おいしく淹れたい',subtitle:'香りと味わいを、もう少し',description:'茶葉の量、湯温、時間。淹れ方による違いを確かめ、おいしく楽しむ工夫をまとめます。'},
+ {id:'enjoy',titleLines:['お茶時間を','楽しみたい'],subtitleLines:['自分のために、','ひと息つく'],photo:'theme-enjoy.jpg',alt:'窓辺でカップを手に、ひと息つく人',number:'03',title:'お茶時間を楽しみたい',subtitle:'自分のために、ひと息つく',description:'グラスや器、冷たい一杯、家族との時間。紅茶のある日常を楽しむヒントを紹介します。'}
 ] as const;
 export function formUrl(kind?:string){
  const value=import.meta.env.PUBLIC_GAS_FORM_URL||'';

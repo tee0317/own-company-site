@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PostCard from '../../components/PostCard.astro';
+import TeaPhoto from '../../components/TeaPhoto.astro';
 import PageLinks from '../../components/PageLinks.astro';
 import {themes} from '../../lib/site';
 import {publishedPosts} from '../../lib/posts';
@@ -14,7 +15,7 @@ const active=themes.filter(t=>posts.some(p=>p.data.theme===t.id));
  {posts.length>0?<><h2>新しい記事</h2><div class="post-grid">{posts.map(post=><PostCard post={post}/>)}</div></>:<div class="journal-empty"><div><p class="eyebrow">これからの読みもの</p><h2>確かめたことから、<br/>一つずつ。</h2><p>紅茶の表示、香りや味わい、淹れ方の工夫。気になったことを、ひとつずつ記事にしていきます。</p><p>記事は現在準備しています。</p></div><div class="journal-status"><h3>あなたが知りたい、紅茶のこと。</h3><p>「カフェインレスでも好きな味を見つけたい」「冷たい紅茶をおいしく淹れたい」。気になっていることや、取り上げてほしい疑問をお聞かせください。</p><a class="button" href="/contact/?kind=tea">紅茶について質問する</a></div></div>}
  </section>
  <section class="wrap section journal-posts journal-themes" aria-label="テーマから探す">
- {active.length>0&&<><h2>気になることから、探してみる。</h2><div class="theme-grid">{active.map(t=><a class="theme-card" href={'/blog/'+t.id+'/'}><span class="eyebrow">{t.number}</span><h3>{t.title}</h3><p>{t.description}</p></a>)}</div></>}
+ {active.length>0&&<><h2>テーマから探す</h2><div class="theme-entries">{active.map(t=><a class="theme-entry" href={'/blog/'+t.id+'/'}><TeaPhoto name={t.photo} alt={t.alt} sizes="(max-width: 800px) 100vw, 400px"/><div class="theme-entry-copy"><h3>{t.titleLines.map(line=><span>{line}</span>)}</h3><p>{t.subtitleLines.map(line=><span>{line}</span>)}</p></div></a>)}</div></>}
  </section>
  <PageLinks heading="読みものの向こうにある、母への思い。" links={[{eyebrow:'OUR STORY',title:'母から始まった、この取り組み。',description:'家族の暮らしを支えてくれた母へ。好きな紅茶を楽しむ時間があってほしい。その願いが出発点です。',url:'/story/',label:'はじまりの物語を読む'},{eyebrow:'THE MAKER',title:'この一杯を、探している人。',description:'作り手の土志田拓郎と、いま考えている一杯を紹介します。',url:'/about/',label:'作り手と取り組みについて'}]}/>
 </div></Layout>
@@ -25,7 +26,21 @@ const active=themes.filter(t=>posts.some(p=>p.data.theme===t.id));
 .journal-index .journal-latest { padding-top: 32px; }
 .journal-index .journal-latest > h2 { font-size: 1.375rem; margin-bottom: 20px; }
 .journal-index .journal-latest > .post-grid { margin-bottom: 0; }
-.journal-index .journal-themes > .theme-grid { margin-bottom: 0; }
+.journal-index .journal-themes { padding-top: 0; }
+.journal-index .journal-themes > h2 { font-size: 1.375rem; margin-bottom: 20px; }
+.theme-entries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+.theme-entry { position: relative; display: block; overflow: hidden; color: #f4f1ea; text-decoration: none; background: #141210; }
+.theme-entry:hover { color: #f4f1ea; }
+.theme-entry picture { display: block; }
+.theme-entry img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .4s; }
+.theme-entry:hover img { transform: scale(1.025); }
+.theme-entry:focus-visible { outline: 3px solid var(--tea); outline-offset: 6px; }
+.theme-entry-copy { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding-inline: 22px; }
+.theme-entry-copy p { margin-top: 10px; font-size: .8125rem; line-height: 1.7; }
+.journal-index .theme-entry h3 { font-size: 1.5rem; line-height: 1.5; letter-spacing: .035em; }
+.theme-entry-copy span { display: block; }
+@media (min-width: 801px) and (max-width: 1040px) { .theme-entries { gap: 16px; } .theme-entry-copy { padding-inline: 14px; } .journal-index .theme-entry h3 { font-size: 1.125rem; } .theme-entry-copy p { margin-top: 6px; font-size: .75rem; } }
+@media (max-width: 800px) { .theme-entries { grid-template-columns: minmax(0, 1fr); gap: 16px; } .theme-entry img { aspect-ratio: 16 / 9; } }
 @media (max-width: 800px) {
   .journal-head { padding-top: 0; }
   .journal-head h1 { font-size: 1.625rem; }

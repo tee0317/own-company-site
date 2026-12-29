@@ -40,3 +40,9 @@ owner: claude-code
 - c-three https://unsplash.com/photos/zD-Bjqcqa_U
 - c-cold https://unsplash.com/photos/8NxjJQbs-yk
 - c-end https://unsplash.com/photos/-C_0QOELNVw
+
+### 一覧ページのテーマ3つの入口（2026-12-29）
+作り方は PJClaude の `cases/work/decaf-tea-blog/themes.py`。
+- theme-choose https://unsplash.com/photos/OH33WkJM-zw
+- theme-brew https://unsplash.com/photos/BWWI0A_erTo
+- theme-enjoy Unsplash（夜の紅茶の記事の「午後の窓辺」と同じ写真。元ページのURLは記録なし）
